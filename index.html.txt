@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Mavi Gül</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  background:#000;
+  overflow:hidden;
+}
+
+.not-loaded *{
+  animation-play-state: paused !important;
+}
+
+/* ================== FLOWER ================== */
+
+.flower{
+  position:relative;
+  width:120px;
+  height:300px;
+}
+
+/* STEM */
+.flower__stem{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  width:6px;
+  height:220px;
+  background:linear-gradient(#1a5e20,#0b3d14);
+  transform:translateX(-50%);
+  border-radius:3px;
+}
+
+/* LEAVES */
+.flower__stem::before,
+.flower__stem::after{
+  content:"";
+  position:absolute;
+  width:40px;
+  height:20px;
+  background:#1f7a2f;
+  border-radius:50%;
+}
+
+.flower__stem::before{
+  left:-35px;
+  top:80px;
+  transform:rotate(-25deg);
+}
+
+.flower__stem::after{
+  right:-35px;
+  top:130px;
+  transform:rotate(25deg);
+}
+
+/* ================== PETALS ================== */
+
+.flower__leaf{
+  position:absolute;
+  width:60px;
+  height:60px;
+  border-radius:50% 50% 0 50%;
+  transform-origin:bottom right;
+
+  /* 🔵 MAVİ GÜL RENK */
+  background: radial-gradient(
+    circle at 30% 30%,
+    #e6f4ff,
+    #6ec1ff,
+    #1e6bd6
+  );
+
+  box-shadow:
+    0 0 10px rgba(80,160,255,.6),
+    0 0 20px rgba(30,100,220,.4);
+
+  animation: bloom 2s ease forwards;
+}
+
+.flower__leaf--1{ transform:rotate(0deg); }
+.flower__leaf--2{ transform:rotate(60deg); }
+.flower__leaf--3{ transform:rotate(120deg); }
+.flower__leaf--4{ transform:rotate(180deg); }
+.flower__leaf--5{ transform:rotate(240deg); }
+.flower__leaf--6{ transform:rotate(300deg); }
+
+/* CENTER */
+.flower__center{
+  position:absolute;
+  width:25px;
+  height:25px;
+  background:#0a2a5e;
+  border-radius:50%;
+  top:18px;
+  left:18px;
+  box-shadow:0 0 15px rgba(80,160,255,.6);
+}
+
+/* LIGHT */
+.flower__light{
+  position:absolute;
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  top:-20px;
+  left:-10px;
+  background: radial-gradient(
+    circle,
+    rgba(80,160,255,.45),
+    transparent 70%
+  );
+}
+
+/* ================== ANIMATION ================== */
+
+@keyframes bloom{
+  from{
+    transform:scale(0) rotate(var(--r));
+    opacity:0;
+  }
+  to{
+    transform:scale(1) rotate(var(--r));
+    opacity:1;
+  }
+}
+
+</style>
+</head>
+
+<body class="not-loaded">
+
+<div class="flower">
+  <div class="flower__light"></div>
+
+  <div class="flower__leaf flower__leaf--1" style="--r:0deg"></div>
+  <div class="flower__leaf flower__leaf--2" style="--r:60deg"></div>
+  <div class="flower__leaf flower__leaf--3" style="--r:120deg"></div>
+  <div class="flower__leaf flower__leaf--4" style="--r:180deg"></div>
+  <div class="flower__leaf flower__leaf--5" style="--r:240deg"></div>
+  <div class="flower__leaf flower__leaf--6" style="--r:300deg"></div>
+
+  <div class="flower__center"></div>
+  <div class="flower__stem"></div>
+</div>
+
+<script>
+onload = () => {
+  const c = setTimeout(() => {
+    document.body.classList.remove("not-loaded");
+    clearTimeout(c);
+  }, 1000);
+};
+</script>
+
+</body>
+</html>
